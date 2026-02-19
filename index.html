@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>T.P.S. English Academy | Student Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #a855f7;
+            --accent: #ec4899;
+            --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --glass: rgba(255, 255, 255, 0.9);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-gradient);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #1f2937;
+        }
+
+        /* --- Login Section (Glassmorphism) --- */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .logo-area i {
+            font-size: 50px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+
+        h2 { margin: 10px 0; font-weight: 700; color: #111827; }
+        .sub-text { color: #6b7280; font-size: 14px; margin-bottom: 30px; }
+
+        .input-box { position: relative; margin-bottom: 20px; }
+        .input-box i { position: absolute; left: 15px; top: 16px; color: #9ca3af; }
+        input {
+            width: 100%;
+            padding: 14px 15px 14px 45px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 15px;
+            transition: 0.3s;
+            box-sizing: border-box;
+        }
+        input:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1); }
+
+        .btn-action {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+        .btn-action:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(99, 102, 241, 0.4); }
+
+        /* --- Result Page --- */
+        #result-page {
+            background: white;
+            width: 95%;
+            max-width: 700px;
+            border-radius: 24px;
+            display: none;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+        }
+
+        .marksheet-header {
+            background: #1e293b;
+            color: white;
+            padding: 35px;
+            text-align: center;
+        }
+
+        .student-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            padding: 25px;
+            background: #f8fafc;
+            border-bottom: 2px dashed #e2e8f0;
+            gap: 15px;
+            font-size: 14px;
+        }
+
+        .detail-item strong { color: #64748b; font-size: 11px; text-transform: uppercase; display: block; }
+        .detail-item span { color: #1e293b; font-weight: 700; font-size: 16px; }
+
+        .table-wrap { padding: 30px; }
+        table { width: 100%; border-collapse: collapse; }
+        th { text-align: left; padding: 12px; color: #94a3b8; font-weight: 600; border-bottom: 2px solid #f1f5f9; }
+        td { padding: 15px 12px; border-bottom: 1px solid #f1f5f9; font-weight: 500; }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+            padding: 0 30px 30px;
+        }
+
+        .stat-box {
+            background: #f1f5f9;
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+        }
+        .stat-box small { display: block; color: #64748b; font-size: 11px; margin-bottom: 5px; }
+        .stat-box div { font-size: 20px; font-weight: 800; color: var(--primary); }
+
+        .footer-btns { padding: 20px 30px; display: flex; gap: 15px; background: #f8fafc; }
+        .btn-secondary { background: #e2e8f0; color: #475569; }
+
+        @media print {
+            .footer-btns { display: none; }
+            body { background: white; padding: 0; }
+            #result-page { box-shadow: none; border: 1px solid #ddd; width: 100%; }
+        }
+
+        @media (max-width: 500px) {
+            .summary-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="login-page" class="glass-card">
+        <div class="logo-area"><i class="fas fa-certificate"></i></div>
+        <h2>Student Portal</h2>
+        <p class="sub-text">T.P.S. English Academy, Chohtan<br>First Test Record 2025</p>
+        
+        <div class="input-box">
+            <i class="fas fa-user-graduate"></i>
+            <input type="text" id="studentName" placeholder="Enter Full Name">
+        </div>
+        <div class="input-box">
+            <i class="fas fa-hashtag"></i>
+            <input type="number" id="rollNo" placeholder="Enter Roll No (S.R.)">
+        </div>
+        
+        <button class="btn-action" onclick="viewResult()">Access Marksheet</button>
+        <p id="error" style="color:#ef4444; font-size:13px; margin-top:15px; display:none;">Invalid credentials. Try again.</p>
+    </div>
+
+    <div id="result-page">
+        <div class="marksheet-header">
+            <h1 style="margin:0; font-size: 26px; letter-spacing: 1px;">T.P.S. ENGLISH ACADEMY</h1>
+            <p style="opacity:0.8; margin-top:5px;">First Test Record | Academic Session 2025-26</p>
+        </div>
+
+        <div class="student-details">
+            <div class="detail-item"><strong>Student Name</strong><span id="resName"></span></div>
+            <div class="detail-item"><strong>Roll Number</strong><span id="resRoll"></span></div>
+            <div class="detail-item"><strong>Class</strong><span>IX-th</span></div>
+            <div class="detail-item"><strong>Date</strong><span>31/07/25</span></div>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>SUBJECT</th>
+                        <th>MAX MARKS</th>
+                        <th>MARKS OBTAINED</th>
+                    </tr>
+                </thead>
+                <tbody id="resTable"></tbody>
+            </table>
+        </div>
+
+        <div class="summary-grid">
+            <div class="stat-box">
+                <small>TOTAL MARKS</small>
+                <div id="resTotal"></div>
+            </div>
+            <div class="stat-box">
+                <small>PERCENTAGE</small>
+                <div id="resPercent"></div>
+            </div>
+            <div class="stat-box">
+                <small>CLASS RANK</small>
+                <div id="resRank"></div>
+            </div>
+        </div>
+
+        <div class="footer-btns">
+            <button class="btn-action" style="flex:2" onclick="window.print()"><i class="fas fa-download"></i> Download / Print</button>
+            <button class="btn-action btn-secondary" style="flex:1" onclick="location.reload()">Back</button>
+        </div>
+    </div>
+
+    <script>
+        // Data extracted from the First Test record
+        const data = [
+            {sr:1, name: "Anushka", hin:10, eng:6, mat:10, sci:10, sst:7, skt:8, total:51, rank:"-"},
+            {sr:2, name: "Dhruv", hin:10, eng:9, mat:10, sci:10, sst:10, skt:10, total:59, rank:"I"},
+            {sr:3, name: "Kapil", hin:10, eng:6, mat:6, sci:9, sst:9, skt:8, total:48, rank:"-"},
+            {sr:4, name: "Karanveer", hin:10, eng:6, mat:5, sci:9, sst:9, skt:8, total:47, rank:"-"},
+            {sr:5, name: "Kartik", hin:10, eng:8, mat:10, sci:9, sst:8, skt:7, total:52, rank:"III"},
+            {sr:6, name: "manish", hin:10, eng:7, mat:10, sci:9, sst:8, skt:5, total:49, rank:"-"},
+            {sr:7, name: "Gunjan", hin:10, eng:8, mat:10, sci:10, sst:10, skt:10, total:58, rank:"II"},
+            {sr:8, name: "Rashmi", hin:10, eng:9, mat:10, sci:10, sst:10, skt:10, total:59, rank:"I"},
+            {sr:9, name: "Avika", hin:9, eng:7, mat:3, sci:7, sst:8, skt:5, total:39, rank:"-"},
+            {sr:10, name: "Krish", hin:10, eng:7, mat:8, sci:10, sst:9, skt:7, total:51, rank:"-"}
+        ];
+
+        function viewResult() {
+            const nameInput = document.getElementById('studentName').value.trim().toLowerCase();
+            const rollInput = parseInt(document.getElementById('rollNo').value);
+            const student = data.find(s => s.name.toLowerCase() === nameInput && s.sr === rollInput);
+
+            if (student) {
+                document.getElementById('login-page').style.display = 'none';
+                document.getElementById('result-page').style.display = 'block';
+
+                document.getElementById('resName').innerText = student.name.toUpperCase();
+                document.getElementById('resRoll').innerText = student.sr;
+                document.getElementById('resTotal').innerText = student.total + " / 60";
+                document.getElementById('resPercent').innerText = ((student.total / 60) * 100).toFixed(1) + "%";
+                document.getElementById('resRank').innerText = student.rank === "-" ? "N/A" : student.rank;
+
+                const rows = [
+                    ['Hindi', 10, student.hin],
+                    ['English', 10, student.eng],
+                    ['Mathematics', 10, student.mat],
+                    ['Science', 10, student.sci],
+                    ['Social Studies', 10, student.sst],
+                    ['Sanskrit', 10, student.skt]
+                ];
+
+                let html = "";
+                rows.forEach(row => {
+                    html += `<tr><td>${row[0]}</td><td>${row[1]}</td><td>${row[2]}</td></tr>`;
+                });
+                document.getElementById('resTable').innerHTML = html;
+            } else {
+                document.getElementById('error').style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
